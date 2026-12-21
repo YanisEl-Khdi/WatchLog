@@ -1,14 +1,16 @@
 import * as React from "react";
 import api from "../api/axios.ts";
 import {useState} from "react";
-import {useNavigate} from "react-router-dom";
+import {type NavigateFunction, useNavigate} from "react-router-dom";
+import axios from "axios";
 
 
 export default function LoginPage() {
+    const navigate = useNavigate();
     const [formData, setFormData] = useState<FormData>(initialForm);
     
     return (
-        <form onSubmit={e => onSubmit(e,  formData)}>
+        <form onSubmit={e => onSubmit(e,  formData, navigate)}>
             <div>
                 <label htmlFor={'name'}>Nom d'utilisateur</label>
                 <input required
@@ -66,13 +68,40 @@ function handleChange(
 
 
 
-async function onSubmit(e: React.SubmitEvent<HTMLFormElement>, formData: FormData) {
+async function onSubmit(
+    e: React.SubmitEvent<HTMLFormElement>,
+    formData: FormData,
+    navigate: NavigateFunction
+) {
     e.preventDefault();
     
-    await api.get('/sanctum/csrf-cookie');
-    
-    api.post('/login', formData)
-        .then(res => res.data)
-        .then(() => useNavigate()('/'))
-        .catch(err => alert(err?.response?.data?.message || "Erreur de connexion"));
+    try {
+        await api.get('/sanctum/csrf-cookie');
+
+        await api.post('/login', formData);
+        navigate('/');
+    }
+    catch (err) {
+        if (axios.isAxiosError(err)) {
+            if (err.response) {
+                const data = err.response.data;
+
+                alert(data.message);
+
+                for (const errorsKey in data.errors) {
+                    console.log(
+                        Object.values(data.errors[errorsKey])
+                            .reduce(
+                                ((prev, curr) => prev + '\n\t' + curr),
+                                `${errorsKey}:`
+                            )
+                    )
+                }
+            }
+        }
+        else {
+            alert("Erreur interne");
+            console.log(err);
+        }
+    }
 }
