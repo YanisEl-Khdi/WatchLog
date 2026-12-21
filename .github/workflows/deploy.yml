@@ -1,0 +1,107 @@
+name: deploy
+run-name: Deploy the website to InfinityFree
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+
+
+      - name: Build React
+        working-directory: ./frontend
+        run: |
+          echo "VITE_API_URL=https://${{ vars.HOST }}" > .env
+          npm ci
+          npm run build
+
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+
+      - name: Install Composer dependencies
+        working-directory: ./backend
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist
+          composer dump-autoload --no-dev
+
+
+      - name: Assemble deploy folder
+        run: |
+            mkdir -p deploy
+            cp -r backend/{app,bootstrap,config,database,public,routes,storage,vendor,.htaccess} deploy/
+            
+            mkdir -p deploy/storage/framework/{sessions,views,cache/data} deploy/storage/logs deploy/resources/views
+            
+            rm -rf deploy/public/assets
+            cp -r frontend/dist/assets deploy/public/
+            cp frontend/dist/index.html deploy/resources/views/app.blade.php
+
+
+
+      - name: Create production backend/.env
+        run: |
+          cat << EOF > deploy/.env
+          APP_NAME=WatchLog
+          APP_ENV=production
+          APP_KEY=${{ secrets.APP_KEY }}
+          APP_DEBUG=false
+          APP_URL=https://${{ vars.HOST }}
+          
+          FRONTEND_URL=https://${{ vars.HOST }}
+          SANCTUM_STATEFUL_DOMAINS=${{ vars.HOST }}
+          
+          DB_CONNECTION=mysql
+          DB_HOST=${{ secrets.DB_HOST }}
+          DB_PORT=${{ secrets.DB_PORT }}
+          DB_DATABASE=${{ secrets.DB_DATABASE }}
+          DB_USERNAME=${{ secrets.DB_USERNAME }}
+          DB_PASSWORD=${{ secrets.DB_PASSWORD }}
+          
+          APP_LOCALE=fr
+          APP_FALLBACK_LOCALE=fr
+          APP_FAKER_LOCALE=fr_FR
+          APP_TIMEZONE=Europe/Paris
+          
+          APP_MAINTENANCE_DRIVER=file
+          BCRYPT_ROUNDS=12
+          
+          LOG_CHANNEL=stack
+          LOG_STACK=single
+          LOG_LEVEL=error
+          
+          SESSION_DRIVER=file
+          SESSION_LIFETIME=120
+          SESSION_ENCRYPT=false
+          SESSION_PATH=/
+          SESSION_DOMAIN=null
+          
+          FILESYSTEM_DISK=local
+          QUEUE_CONNECTION=sync
+          CACHE_STORE=file
+          EOF
+
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./deploy/
+          server-dir: /watchlog.rf.gd/htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/*
