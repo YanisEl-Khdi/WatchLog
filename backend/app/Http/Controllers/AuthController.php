@@ -36,7 +36,7 @@
 		 */
 		public function login(Request $request): JsonResponse {
 			$credentials = $request->validate([
-				'email' => ['required', 'email'],
+				'name' => ['required'],
 				'password' => ['required'],
 			]);
 
