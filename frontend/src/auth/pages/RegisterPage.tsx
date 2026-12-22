@@ -1,9 +1,9 @@
 import * as React from "react";
 import {useState} from "react";
-import type {AuthContextType, RegisterData} from "../types.ts";
+import type {RegisterData} from "../types.ts";
 import {useAuth} from "../AuthContext.tsx";
 import {extractErrors, handleChange} from "./utils.ts";
-import {type NavigateFunction, useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 
 
 export default function RegisterPage() {
@@ -17,9 +17,26 @@ export default function RegisterPage() {
     
     const authContext = useAuth();
     const navigate = useNavigate();
+
+
+    const onSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        try {
+            await authContext.register(formData);
+            navigate('/');
+        }
+        catch (err) {
+            const errors = extractErrors(err);
+
+            alert(errors[0]);
+            console.log(errors[1]);
+        }
+    }
+    
     
     return (
-        <form onSubmit={e => onSubmit(e,  formData, authContext, navigate)}>
+        <form onSubmit={onSubmit}>
             <div>
                 <label htmlFor='name'>Nom d'utilisateur</label>
                 <input required
@@ -57,26 +74,4 @@ export default function RegisterPage() {
             </div>
         </form>
     );
-}
-
-
-
-async function onSubmit(
-    e: React.SubmitEvent<HTMLFormElement>,
-    formData: RegisterData,
-    authContext: AuthContextType,
-    navigate: NavigateFunction
-) {
-    e.preventDefault();
-    
-    try {
-        await authContext.register(formData);
-        navigate('/');
-    }
-    catch (err) {
-        const errors = extractErrors(err);
-        
-        alert(errors[0]);
-        console.log(errors[1]);
-    }
 }
