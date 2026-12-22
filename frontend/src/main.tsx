@@ -8,6 +8,7 @@ import HomePage from "./home/HomePage.tsx";
 import {AuthProvider} from "./auth/AuthContext.tsx";
 import './assets/index.css';
 import GuestRoute from "./auth/GuestRoute.tsx";
+import NotFoundPage from "./NotFoundPage.tsx";
 
 
 createRoot(document.getElementById('root')!).render(
@@ -23,6 +24,8 @@ createRoot(document.getElementById('root')!).render(
                         <Route path='/login' element={<LoginPage/>}/>
                         <Route path='/register' element={<RegisterPage/>}/>
                     </Route>
+                    
+                    <Route path='*' element={<NotFoundPage/>}/>
                 </Routes>
             </BrowserRouter>
         </AuthProvider>

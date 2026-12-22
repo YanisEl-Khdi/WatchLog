@@ -1,20 +1,13 @@
-import {useEffect, useRef} from "react";
-import {authService} from "../auth/authService.tsx";
 import {useNavigate} from "react-router-dom";
+import {useAuth} from "../auth/AuthContext.tsx";
 
 
 export default function HomePage() {
-    const ref = useRef<HTMLParagraphElement>(null);
-
-    useEffect(() => {
-        authService.getUser()
-            .then(r => ref.current!.innerText = Object.values(r).toString())
-            .catch(() => ref.current!.innerText = "erreur");
-    }, []);
-    
+    const {user, logout} = useAuth();
     const navigate = useNavigate();
+    
     const handleLogout = async () => {
-        await authService.logout();
+        await logout();
         navigate('/login');
     }
     
@@ -25,8 +18,7 @@ export default function HomePage() {
             
             <p>Page principale</p>
             
-            <p ref={ref}>
-            </p>
+            <p>{Object.values(user!).toString()}</p>
             
         </>
     );
