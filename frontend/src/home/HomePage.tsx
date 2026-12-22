@@ -23,9 +23,11 @@ export default function HomePage() {
         <>
             <button onClick={handleLogout}>Déconnexion</button>
             
+            <p>Page principale</p>
+            
             <p ref={ref}>
-                Page principale
             </p>
+            
         </>
     );
 }
