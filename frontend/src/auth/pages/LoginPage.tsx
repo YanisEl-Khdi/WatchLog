@@ -52,7 +52,7 @@ export default function LoginPage() {
 				<div>
 					<label htmlFor='password'>Mot de passe</label>
 					<input
-						id='password' type='passwor' name='password' required
+						id='password' type='password' name='password' required
 						value={formData.password} onChange={e => handleChange(e, setFormData)}
 					/>
 				</div>

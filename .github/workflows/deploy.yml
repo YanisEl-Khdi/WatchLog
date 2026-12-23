@@ -12,8 +12,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-      
-      
+
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
 
@@ -40,15 +40,14 @@ jobs:
 
       - name: Assemble deploy folder
         run: |
-            mkdir -p deploy
-            cp -r backend/{app,bootstrap,config,database,lang,public,routes,storage,vendor,.htaccess} deploy/
-            
-            mkdir -p deploy/storage/framework/{cache/data,sessions,views} deploy/storage/logs deploy/resources/views
-            
-            rm -rf deploy/public/assets
-            cp -r frontend/dist/* deploy/public/
-            rm -f deploy/public/index.html          
-            cp frontend/dist/index.html deploy/resources/views/app.blade.php
+          mkdir -p deploy
+          cp -r backend/{app,bootstrap,config,database,lang,public,routes,storage,vendor,.htaccess} deploy/
+          
+          mkdir -p deploy/resources/views
+          
+          cp -r frontend/dist/* deploy/public/
+          rm -f deploy/public/index.html          
+          cp frontend/dist/index.html deploy/resources/views/app.blade.php
 
 
       - name: Create production backend/.env
@@ -94,13 +93,17 @@ jobs:
           EOF
 
 
-      - name: Deploy via FTP
+      - name: Envoyer les fichiers en FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
           local-dir: ./deploy/
           server-dir: /watchlog.rf.gd/htdocs/
-          protocol: ftp
-          timeout: 180000
+          timeout: 300000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/vendor/**
