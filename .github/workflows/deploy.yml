@@ -46,7 +46,8 @@ jobs:
             mkdir -p deploy/storage/framework/{sessions,views,cache/data} deploy/storage/logs deploy/resources/views
             
             rm -rf deploy/public/assets
-            cp -r frontend/dist/assets deploy/public/
+            cp -r frontend/dist/* deploy/public/
+            rm -f deploy/public/index.html          
             cp frontend/dist/index.html deploy/resources/views/app.blade.php
 
 
