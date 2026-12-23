@@ -8,7 +8,7 @@ import {useAuth} from '../AuthContext.tsx';
 
 export default function LoginPage() {
 	const initialForm: LoginCredentials = {
-		name: '',
+		username: '',
 		password: '',
 		remember: false
 	};
@@ -42,31 +42,31 @@ export default function LoginPage() {
 				<legend>Se connecter</legend>
 				
 				<div>
-					<label htmlFor={'name'}>Nom d'utilisateur</label>
+					<label htmlFor='username'>Nom d'utilisateur</label>
 					<input
-						id={'name'} type={'text'} name={'name'} required
-						value={formData.name} onChange={e => handleChange(e, setFormData)}
+						id='username' type='text' name='username' required
+						value={formData.username} onChange={e => handleChange(e, setFormData)}
 					/>
 				</div>
 				
 				<div>
-					<label htmlFor={'password'}>Mot de passe</label>
+					<label htmlFor='password'>Mot de passe</label>
 					<input
-						id={'password'} type={'password'} name={'password'} required
+						id='password' type='passwor' name='password' required
 						value={formData.password} onChange={e => handleChange(e, setFormData)}
 					/>
 				</div>
 				
 				<div>
-					<label htmlFor={'password'}>Se souvenir de moi</label>
+					<label htmlFor='password'>Se souvenir de moi</label>
 					<input
-						type={'checkbox'} name={'remember'}
+						type='checkbox' name='remember'
 						checked={formData.remember} onChange={e => handleChange(e, setFormData)}
 					/>
 				</div>
 				
 				<div>
-					<input type={'submit'}/>
+					<input type='submit'/>
 				</div>
 			</form>
 		</>

@@ -1,17 +1,17 @@
 export interface User {
 	id: number;
-	name: string;
+	username: string;
 	email: string;
 }
 
 export interface LoginCredentials {
-	name: string;
+	username: string;
 	password: string;
 	remember: boolean;
 }
 
 export interface RegisterData {
-	name: string;
+	username: string;
 	email: string;
 	password: string;
 	password_confirmation: string;

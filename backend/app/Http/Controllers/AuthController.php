@@ -15,7 +15,7 @@
 		 */
 		public function register(Request $request): JsonResponse {
 			$validated = $request->validate([
-				'name' => ['required', 'string', 'max:255', 'unique:users'],
+				'username' => ['required', 'string', 'max:255', 'unique:users'],
 				'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
 				'password' => ['required', 'confirmed', Password::defaults()],
 			]);
@@ -36,7 +36,7 @@
 		 */
 		public function login(Request $request): JsonResponse {
 			$credentials = $request->validate([
-				'name' => ['required'],
+				'username' => ['required'],
 				'password' => ['required'],
 			]);
 

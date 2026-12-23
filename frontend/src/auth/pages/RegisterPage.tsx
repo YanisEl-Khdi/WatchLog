@@ -8,7 +8,7 @@ import {useAuth} from '../AuthContext.tsx';
 
 export default function RegisterPage() {
 	const initialForm: RegisterData = {
-		name: '',
+		username: '',
 		email: '',
 		password: '',
 		password_confirmation: ''
@@ -43,10 +43,10 @@ export default function RegisterPage() {
 				<legend>S'inscrire</legend>
 				
 				<div>
-					<label htmlFor='name'>Nom d'utilisateur</label>
+					<label htmlFor='username'>Nom d'utilisateur</label>
 					<input
-						id='name' type='text' name='name' required
-						value={formData.name} onChange={e => handleChange(e, setFormData)}
+						id='username' type='text' name='username' required
+						value={formData.username} onChange={e => handleChange(e, setFormData)}
 					/>
 				</div>
 				
