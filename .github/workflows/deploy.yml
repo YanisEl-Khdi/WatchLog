@@ -41,15 +41,14 @@ jobs:
       - name: Assemble deploy folder
         run: |
             mkdir -p deploy
-            cp -r backend/{app,bootstrap,config,database,public,routes,storage,vendor,.htaccess} deploy/
+            cp -r backend/{app,bootstrap,config,database,lang,public,routes,storage,vendor,.htaccess} deploy/
             
-            mkdir -p deploy/storage/framework/{sessions,views,cache/data} deploy/storage/logs deploy/resources/views
+            mkdir -p deploy/storage/framework/{cache/data,sessions,views} deploy/storage/logs deploy/resources/views
             
             rm -rf deploy/public/assets
             cp -r frontend/dist/* deploy/public/
             rm -f deploy/public/index.html          
             cp frontend/dist/index.html deploy/resources/views/app.blade.php
-
 
 
       - name: Create production backend/.env
@@ -96,13 +95,12 @@ jobs:
 
 
       - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./deploy/
           server-dir: /watchlog.rf.gd/htdocs/
-          exclude: |
-            **/.git*
-            **/.git*/*
+          protocol: ftp
+          timeout: 180000

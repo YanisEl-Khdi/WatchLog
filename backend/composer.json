@@ -9,19 +9,20 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "laravel/framework": "^v13.48.0",
+        "php": "^8.5",
+        "laravel/framework": "^v13.49.0",
         "laravel/sanctum": "^v4.5.0",
-        "laravel/tinker": "^v3.2.0"
+        "laravel/tinker": "^v3.2.0",
+        "ext-pdo": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^v1.24.1",
         "laravel-lang/common": "^6.9.0",
         "laravel/pail": "^v1.3.0",
-        "laravel/pao": "^1.1.6",
+        "laravel/pao": "^1.1.7",
         "laravel/pint": "^1.33.0",
         "mockery/mockery": "^1.6.15",
-        "nunomaduro/collision": "^8.9.6",
+        "nunomaduro/collision": "^8.10.0",
         "phpunit/phpunit": "^12.5.50"
     },
     "autoload": {

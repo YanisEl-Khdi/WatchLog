@@ -1,5 +1,4 @@
 <?php
-
 	namespace App\Http\Controllers;
 
 	use App\Models\User;
@@ -8,6 +7,7 @@
 	use Illuminate\Http\Response;
 	use Illuminate\Support\Facades\Auth;
 	use Illuminate\Validation\Rules\Password;
+
 
 	class AuthController extends Controller {
 		/**
