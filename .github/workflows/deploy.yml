@@ -107,3 +107,4 @@ jobs:
             **/.git*
             **/.git*/**
             **/vendor/**
+            **/*.loo
