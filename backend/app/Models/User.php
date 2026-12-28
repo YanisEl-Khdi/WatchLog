@@ -5,6 +5,8 @@
 	use Illuminate\Database\Eloquent\Attributes\Fillable;
 	use Illuminate\Database\Eloquent\Attributes\Hidden;
 	use Illuminate\Database\Eloquent\Factories\HasFactory;
+	use Illuminate\Database\Eloquent\Relations\HasMany;
+	use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 	use Illuminate\Foundation\Auth\User as Authenticatable;
 	use Illuminate\Notifications\Notifiable;
 
@@ -15,6 +17,17 @@
 		/** @use HasFactory<UserFactory> */
 		use HasFactory;
 		use Notifiable;
+
+
+		/** @return HasMany<Franchise, $this> */
+		public function franchises(): HasMany {
+			return $this->hasMany(Franchise::class);
+		}
+
+		/** @return HasManyThrough<Franchise, Anime, $this> */
+		public function animes(): HasManyThrough {
+			return $this->through('franchises')->has('animes');
+		}
 
 
 		/**
